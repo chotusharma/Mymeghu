@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#190c19">
+<title>Mere Tere Pyaar Ki Kahaani ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#190c19;--rose:#eaa0b5;--bright:#ffb8ce;--gold:#d9b879;--text:#f9edf1;--muted:#c9aeb9;--line:rgba(234,160,181,.25);--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",sans-serif;--script:"Great Vibes",cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:var(--sans);background:radial-gradient(ellipse at 10% 10%,rgba(125,43,82,.3),transparent 34rem),radial-gradient(ellipse at 90% 65%,rgba(90,42,91,.22),transparent 32rem),var(--bg);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:rgba(25,12,25,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}.brand{font:1.4rem var(--serif);letter-spacing:1px}.brand span{color:var(--rose)}.nav-note{font-size:.65rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.hero{text-align:center;padding:90px 22px 65px;max-width:1000px;margin:auto}.kicker{color:var(--gold);font-size:.65rem;text-transform:uppercase;letter-spacing:3px}h1{font:500 clamp(3rem,8vw,6.5rem)/.98 var(--serif);margin:22px 0 10px}h1 span{color:var(--rose);font-style:italic}.script{font:clamp(2rem,5vw,3.4rem) var(--script);color:var(--bright);margin:18px 0}.hero p{color:var(--muted);line-height:1.9;max-width:650px;margin:20px auto}
+.section{padding:65px 20px;max-width:1000px;margin:auto}.section-title{text-align:center;margin-bottom:35px}.section-title h2{font:500 clamp(2.2rem,5vw,3.5rem) var(--serif);margin:12px 0}.card{background:linear-gradient(145deg,rgba(78,35,61,.62),rgba(37,19,39,.8));border:1px solid var(--line);border-radius:12px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.compliment{font:400 clamp(1.2rem,2.5vw,1.5rem)/1.85 var(--serif);color:#ead6de;text-align:center}.compliment strong{color:var(--bright)}.poem{white-space:pre-line;font:400 clamp(1.1rem,2.3vw,1.4rem)/2 var(--serif);color:#f0dce5;text-align:center}
+.primary{border:0;border-radius:40px;padding:14px 25px;color:#26101d;background:linear-gradient(120deg,#f0a9bf,#d9b879);font-size:.73rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;transition:.25s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary:disabled{opacity:.55;cursor:not-allowed;transform:none}.secondary{border:1px solid var(--line);border-radius:40px;padding:13px 23px;color:var(--text);background:rgba(255,255,255,.035)}
+.center{text-align:center}.quiz-shell{max-width:760px;margin:auto}.quiz-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.72rem;letter-spacing:1px;margin-bottom:15px}.progress{width:100%;height:5px;border-radius:10px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:28px}.progress-fill{width:0;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s}
+.question-number{color:var(--gold);font-size:.67rem;letter-spacing:3px;text-transform:uppercase}.question{font:600 clamp(1.8rem,4vw,2.7rem)/1.2 var(--serif);margin:14px 0 12px}.question-sub{color:var(--muted);font:1.1rem/1.6 var(--serif);margin-bottom:26px}.options{display:grid;gap:12px}
+.option{display:flex;align-items:center;gap:15px;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--text);border-radius:9px;padding:16px 18px;transition:.2s}.option:hover{border-color:var(--rose);background:rgba(234,160,181,.08)}.option.selected{border-color:var(--gold);background:rgba(217,184,121,.11)}.option:disabled{cursor:default;opacity:1}
+.option-letter{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:.75rem}.option.selected .option-letter{background:var(--gold);color:#26101d}.answer-input{width:100%;padding:17px 18px;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;outline:none;font-size:1rem}.answer-input:focus{border-color:var(--gold)}
+.quiz-actions{display:flex;justify-content:center;margin-top:28px}.feedback{display:none;margin-top:24px;padding:23px;border-radius:10px;text-align:center;line-height:1.8;animation:fadeIn .5s ease}.feedback.show{display:block}.feedback.correct{border:1px solid rgba(217,184,121,.45);background:rgba(217,184,121,.08)}.feedback.wrong{border:1px solid rgba(234,120,145,.4);background:rgba(150,45,75,.12)}.feedback strong{color:var(--bright)}.feedback .reply{font:1.2rem/1.8 var(--serif);color:#ead6de;margin-top:10px}.heart-break{display:inline-block;font-size:2.5rem;animation:break .7s ease}.hidden{display:none!important}
+.result-score{font:500 clamp(3.5rem,10vw,6rem) var(--serif);color:var(--gold);margin:15px 0 0}.result-money{font:2.8rem var(--script);color:var(--bright);margin:5px 0 20px}.result-message{color:var(--muted);line-height:1.8}
+.magic-stage{width:200px;height:175px;position:relative;margin:35px auto 12px;cursor:pointer}.gift-body{position:absolute;bottom:0;left:15px;width:170px;height:105px;background:linear-gradient(140deg,#984368,#501b39);border:1px solid var(--gold);border-radius:5px 5px 12px 12px;box-shadow:0 15px 40px rgba(0,0,0,.4),0 0 30px rgba(234,160,181,.18)}.gift-body:before,.gift-lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:19px;transform:translateX(-50%);background:linear-gradient(var(--gold),#a9854e)}.gift-lid{position:absolute;left:7px;bottom:98px;width:186px;height:35px;border:1px solid var(--gold);border-radius:6px;background:linear-gradient(140deg,#ad527a,#612344);transform-origin:left bottom;transition:transform 1s;z-index:2}.magic-stage.open .gift-lid{transform:rotate(-60deg) translateY(-7px)}.gift-heart{position:absolute;top:-35px;left:50%;transform:translateX(-50%);color:var(--bright);font-size:2rem}.magic-hint{color:var(--gold);font-size:.7rem;letter-spacing:3px;text-transform:uppercase}.magic-content{display:none;margin-top:30px;animation:fadeIn .8s ease}.magic-content.show{display:block}.gold-line{width:65px;height:1px;background:var(--gold);margin:28px auto}.share-btn{margin-top:20px}
+footer{text-align:center;padding:45px 20px 35px;border-top:1px solid var(--line);color:var(--muted);font-size:.7rem;letter-spacing:2px}.footer-script{font:2rem var(--script);color:var(--rose)}.confetti-heart{position:fixed;pointer-events:none;z-index:99;animation:floatUp 2.5s forwards}
+@keyframes floatUp{to{transform:translateY(-180px) rotate(35deg);opacity:0}}@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes break{0%{transform:scale(.3) rotate(-20deg);opacity:0}60%{transform:scale(1.3) rotate(12deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@media(max-width:600px){.nav{padding:14px 20px}.nav-note{font-size:.52rem;letter-spacing:1px}.hero{padding-top:75px}.section{padding:48px 16px}.card{padding:23px 18px}.quiz-top{font-size:.63rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="brand">H <span>♡</span> M</div><div class="nav-note">Made with love by Hemant</div></nav>
+<header class="hero">
+<div class="kicker">A little game, a lot of love</div><h1>Mere Tere<br><span>Pyaar Ki Kahaani</span> ❤️</h1>
+<div class="script">A story only our hearts can understand</div>
+<p>Ten little questions, ten beautiful memories, and one special girl. Let's see how much you remember about your favourite person — and how well you know the little world we share. 💕</p>
+<button class="primary" id="startBtn" type="button">Open your little surprise ♡</button>
+</header>
+<section class="section" id="dedication">
+<div class="section-title"><div class="kicker">Before the little game begins</div><h2>For the girl who makes my world beautiful</h2></div>
+<div class="card"><p class="compliment">Meghana, you have a beauty that goes far beyond appearances. Your eyes have a charm that can hold someone's attention without saying a word, and your smile has a way of making an ordinary day feel special. I love the contrast in you — the way you can seem so mature and serious, yet have such a playful, innocent and childlike side that makes me smile. I admire your strength, your individuality, your caring nature and even those little expressions that only someone close to you gets to notice. The way you cared for me during our time together at Tirupati is something I will always treasure. <strong>You are beautiful in the way you look, but even more beautiful in the little details that make you Meghana.</strong> And honestly, I could keep writing about you, but I would still run out of words. ❤️</p></div>
+</section>
+<section class="section">
+<div class="section-title"><div class="kicker">A few words from my heart</div><h2>For my beautiful Meghu</h2></div>
+<div class="card"><div class="poem">
+పాట తెలుసా? నీ అందాన్ని వర్ణించే అర్హత నాకు లేదని,
+అయినా నీ కోసం ఈ చిన్న ప్రయత్నం చేశానని.
+నువ్వు నా పక్కన ఉంటే, నీకే వినిపిస్తాను,
+నా మనసులోని మాటలన్నీ నీతో పంచుకుంటాను.
+
+ప్రేమికుడి ఉద్దేశం అందానికి అర్థం చెప్పడమే అయితే,
+కాగితంపై నీ అందాన్ని దించేందుకు చేసిన ఈ ధైర్యాన్ని క్షమించు.
+
+నీ రాకతో నా కలలను అందంగా మార్చుకుంటున్నాను,
+నిన్ను చూసి అప్సరసల అందాన్ని కూడా నమ్ముతున్నాను.
+
+నీ కురులు అలలాడేందుకే గాలులు పుట్టాయేమో,
+నీ ప్రేమికుల పిచ్చికి మందుగా నీ నవ్వు మారిందేమో.
+
+నువ్వు కవులకు గజల్ ఇస్తావు, సాధువులకు మార్పు తెస్తావు,
+లోకమంతా నీ వైపు వస్తుంటే, నువ్వు మాత్రం నవ్వుతూ దూరంగా నడుస్తావు.
+
+ప్రతి ప్రార్థనలో నీ పేరునే పిలుస్తాను,
+నీ చిత్రానికి కూడా ప్రేమగా దిష్టి తీస్తాను.
+
+చివరి రెండు పంక్తుల్లో నా చిన్న కోరిక ఉంది,
+దేవుడు ఎక్కడైనా ఉంటే ఈ భూమిని స్వర్గంగా మార్చు,
+నన్ను ఆమెకు దగ్గరగా చేర్చి,
+నా ఒక్క మనస్ఫూర్తి కోరికను నెరవేర్చు. ❤️
+</div></div>
+</section>
+<section class="section" id="quiz">
+<div class="section-title"><div class="kicker">A little test of our memories</div><h2>How well do you know your Hemant? 💗</h2><p style="color:var(--muted);line-height:1.8">Every correct answer earns you 100 points. A wrong answer gets one tiny heartbreak from me. 💔 Answer every question to unlock the next memory!</p></div>
+<div class="quiz-shell card" id="quizCard">
+<div class="quiz-top"><span id="progressText">QUESTION 01 OF 10</span><span id="liveScore">♡ 0 POINTS</span></div>
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+<div id="questionArea">
+<div class="question-number" id="questionNumber">A MEMORY WITH HEMANT</div><h3 class="question" id="questionText"></h3><p class="question-sub" id="questionSub"></p><div class="options" id="options"></div>
+<div class="quiz-actions"><button class="primary" id="submitBtn" type="button">Lock my answer ♡</button></div><div class="feedback" id="feedback" aria-live="polite"></div>
+</div>
+<div id="resultArea" class="hidden center">
+<div class="kicker">Your little love report</div><h2>Look what you have earned, my love!</h2><div class="result-score" id="finalScore">0</div><div class="kicker">LOVE POINTS</div><div class="result-money" id="finalMoney">₹0</div><p class="result-message" id="resultMessage"></p><div class="gold-line"></div>
+<p class="compliment">Now share your honest score with your love, my beautiful Meghu. 😘❤️</p>
+<button class="primary share-btn" id="shareBtn" type="button">Share my score ♡</button><button class="secondary share-btn" id="giftBtn" type="button">Open your final surprise 🎁</button>
+</div>
+</div>
+</section>
+<section class="section" id="finalGift">
+<div class="section-title"><div class="kicker">One last thing I want you to know</div><h2>A little magic, just for you</h2><p style="color:var(--muted)">Because knowing your answers is lovely, but knowing your heart matters even more.</p></div>
+<div class="center"><div class="magic-stage" id="magicStage" role="button" tabindex="0" aria-label="Open final gift"><div class="gift-heart">♡</div><div class="gift-lid"></div><div class="gift-body"></div></div><div class="magic-hint" id="magicHint">Tap to open your gift ♡</div></div>
+<div class="magic-content" id="magicContent"><div class="card"><div class="kicker center">Something I want to tell you</div><div class="poem">
+సునో... నిన్ను ఇంకా తెలుసుకోవాలని ఉంది,
+
+నీ చిన్ననాటి జ్ఞాపకాలు, పెద్ద కథలు,
+నీ హెయిర్ బ్యాండ్ రంగు,
+నీ కలల ఇంటి రూపం —
+అన్నీ తెలుసుకోవాలని ఉంది.
+
+ఇప్పటికీ నీ చిన్ననాటి స్నేహితులతో మాట్లాడుతున్నావా?
+కొన్ని దారులు నిన్ను ఇప్పటికీ భయపెడుతున్నాయా?
+మొదటిసారి నీ మనసు విరిగినప్పుడు ఏమైంది?
+నీకు ఎంతో దగ్గరైన వారు దూరమైనప్పుడు ఎలా అనిపించింది?
+
+నీ ప్రతి గాయం తెలుసుకోవాలని ఉంది,
+నీ మనసులోని ప్రతి భావాన్ని అర్థం చేసుకోవాలని ఉంది.
+
+ఒకప్పుడు నడుము వరకు ఉన్న నీ జుట్టును
+భుజాల వరకే ఎందుకు కత్తిరించావో తెలుసుకోవాలని ఉంది.
+కొన్నిసార్లు ఏదైనా మార్పు కావాలనిపిస్తే
+ముందుగా జుట్టునే మార్చుకుంటారు కదా...
+
+నీ జీవితంలో ఈ దశకు చేరుకునే ప్రయాణంలో
+ఏమేమి నీ నుంచి దూరమయ్యాయి?
+ఏమేమి నువ్వే వదులుకున్నావు?
+ఏమేమి నిన్ను ఈరోజు ఉన్న మనిషిగా మార్చాయి?
+
+సునో...
+నిన్ను ఈరోజు మాత్రమే కాదు,
+నీ మొదటి రోజుల నుంచి తెలుసుకోవాలని ఉంది.
+
+నీ కథలోని ప్రతి చిన్న పేజీని,
+నీ నవ్వుల వెనుక ఉన్న ప్రతి భావాన్ని,
+నీ హృదయంలో దాచుకున్న ప్రతి కలను తెలుసుకోవాలని ఉంది.
+
+ఎందుకంటే నాకు నువ్వు మాత్రమే కాదు,
+నీ కథ కూడా ఎంతో ప్రత్యేకం. ❤️
+</div><div class="gold-line"></div><div class="script center">With all my love, Hemant ♡</div></div></div>
+</section>
+<footer><div class="footer-script">Every memory leads me back to you ❤️</div><p>MADE WITH LOVE · HEMANT & MEGHANA · FOREVER A STORY</p></footer>
+
+<script>
+(function(){
+"use strict";
+const questions=[
+{question:"Do you remember which colour T-shirt I wore when we met at Renigunta station?",sub:"Think back to that beautiful first meeting. I still remember seeing you there. ❤️",options:["White","Green","Cream"],answer:"Cream",type:"choice",right:"You remembered! That evening at Renigunta Junction is one of the most beautiful memories I carry. Seeing you there made every mile worth it. ❤️",wrong:"It was cream, my love. But honestly, I remember your face more than the colour of anything I wore that day. 🥰"},
+{question:"How many moles do I have on my face?",sub:"You have looked at my face closely enough, haven't you, cutie? 😉",options:["2","3","4"],answer:"3",type:"choice",right:"Three! You really do notice the little details about your Hemant. I wish I could see that smile of yours right now. 💗",wrong:"The answer is 3, sweetheart! Next time you look at me, count them carefully. I'll be waiting for that lovely smile. 😘"},
+{question:"How many siblings does my father have?",sub:"A little family-memory challenge for my favourite girl. 💕",options:["4","5","6"],answer:"4",type:"choice",right:"Correct, my clever girl! You remembered a little detail about my family too. That makes me happy. ❤️",wrong:"It's 4, my love. Don't worry — there are plenty more family stories waiting for me to tell you. 💕"},
+{question:"How many condoms did we use during our private time together?",sub:"A very personal memory between two people. No hints, my love. 🙈",options:["6","7","8"],answer:"7",type:"choice",right:"You remembered our private little memory! Some moments are special because they belong only to us. 🙈❤️",wrong:"It was 7, my love. A little private memory between us — and one more reason to smile when we remember our time together. ❤️"},
+{question:"What is my home name?",sub:"A little name that belongs to your favourite person. 💗",type:"text",answer:"Chotu",right:"Chotu! You got it, my love. You remembered the little name that feels so close to my heart. 🥰",wrong:"It's Chotu, my sweetheart! Now you know one more little thing about me. Keep it safe in that beautiful memory of yours. ❤️"},
+{question:"What time was I born?",sub:"One little detail about the day I came into this world. ⏰",type:"text",answer:"8:37 PM",right:"8:37 PM! Perfect, my love. You remembered the time the world got one Hemant — and perhaps one day you can celebrate that day beside me. ❤️",wrong:"I was born at 8:37 PM, sweetheart. Remember it now — I want you to know all the little things about me. 💗"},
+{question:"Our first kiss... which cheek did you kiss?",sub:"Close your eyes for a second and go back to that moment. 🥰",options:["Left cheek","Right cheek"],answer:"Left cheek",type:"choice",right:"The left cheek! You remembered that sweet little moment. I wish I could relive it with you right now. 😘",wrong:"It was my left cheek, my love. A tiny moment, but a memory I will always keep close to my heart. ❤️"},
+{question:"Do you remember my December period date?",sub:"Let's see if you remember this little personal detail. ❤️",options:["21","22","23"],answer:"23",type:"choice",right:"23! You got it right, sweetheart. Your memory is making me smile. 💕",wrong:"It was 23, my love. One more little detail to remember about us. Sending you a warm hug! ❤️"},
+{question:"On which side did I first place the chocolate and kiss you?",sub:"A sweet little memory from our time together. 🍫",options:["Left","Right"],answer:"Right",type:"choice",right:"The right side! You remembered that sweet moment. Some memories are sweeter than chocolate itself. 🍫😘",wrong:"It was the right side, my love. I hope that memory still brings a smile to your face. ❤️"},
+{question:"What is my height?",sub:"You have stood close to me. Surely you remember! 😉",options:["5.6","5.7","5.8"],answer:"5.7",type:"choice",right:"5.7! My clever girl knows her Hemant well. Now you have one more reason to come stand close to me. 🤗",wrong:"It's 5.7, sweetheart! Next time we stand together, you can check it again. I'll happily let you. 😉❤️"}
+];
+let current=0,score=0,selected=null,answered=false,finalPoints=0;
+const el=id=>document.getElementById(id);
+function normalize(value){return String(value).trim().toLowerCase().replace(/\s+/g," ")}
+function renderQuestion(){
+ const q=questions[current];selected=null;answered=false;
+ el("progressText").textContent="QUESTION "+String(current+1).padStart(2,"0")+" OF 10";
+ el("liveScore").textContent="♡ "+score+" POINTS";
+ el("progressFill").style.width=(current/10*100)+"%";
+ el("questionNumber").textContent="A MEMORY WITH HEMANT · "+(current+1);
+ el("questionText").textContent=q.question;el("questionSub").textContent=q.sub;
+ el("feedback").className="feedback";el("feedback").textContent="";
+ el("submitBtn").disabled=false;el("submitBtn").textContent="Lock my answer ♡";
+ const options=el("options");options.innerHTML="";
+ if(q.type==="choice"){
+  q.options.forEach((option,index)=>{
+   const button=document.createElement("button");button.type="button";button.className="option";
+   const letter=document.createElement("span");letter.className="option-letter";letter.textContent=String.fromCharCode(65+index);
+   const label=document.createElement("span");label.textContent=option;button.append(letter,label);
+   button.addEventListener("click",()=>{if(answered)return;selected=option;options.querySelectorAll(".option").forEach(item=>item.classList.remove("selected"));button.classList.add("selected")});
+   options.appendChild(button);
+  });
+ }else{
+  const input=document.createElement("input");input.type="text";input.className="answer-input";input.id="textAnswer";input.autocomplete="off";input.required=true;input.setAttribute("aria-label","Your answer");input.placeholder="";
+  options.appendChild(input);input.addEventListener("keydown",event=>{if(event.key==="Enter")submitAnswer()});
+ }
+}
+function submitAnswer(){
+ if(answered)return;
+ const q=questions[current],input=q.type==="text"?el("textAnswer"):null;
+ const userAnswer=q.type==="text"?input.value.trim():selected;
+ if(!userAnswer){el("questionSub").textContent=q.type==="text"?"Your answer is waiting here, my love. Take your time. ❤️":"Choose one answer first, sweetheart. Follow your heart. 💗";if(input)input.focus();return}
+ answered=true;const isCorrect=normalize(userAnswer)===normalize(q.answer),feedback=el("feedback");
+ if(isCorrect){
+  score+=100;feedback.className="feedback correct show";
+  feedback.innerHTML='<div style="font-size:2.2rem">💖✨</div><strong>My girl, you got it right! +100 points!</strong><div class="reply">'+q.right+'</div><div style="margin-top:12px;color:var(--gold)">Correct answer: '+q.answer+'</div>';
+  burstHearts();
+ }else{
+  feedback.className="feedback wrong show";
+  feedback.innerHTML='<div class="heart-break">💔</div><br><strong>Oops, a tiny heartbreak from Hemant!</strong><div class="reply">'+q.wrong+'</div><div style="margin-top:14px;color:var(--gold)">The correct answer is: <strong>'+q.answer+'</strong></div><div style="margin-top:8px;color:var(--muted)">No points this time, but you still have all my love. ❤️</div>';
+ }
+ el("liveScore").textContent="♡ "+score+" POINTS";el("submitBtn").textContent=current===9?"See my final score ♡":"Next memory ♡";
+ el("options").querySelectorAll("button,input").forEach(item=>item.disabled=true);
+}
+function nextQuestion(){if(!answered)return;if(current<questions.length-1){current++;renderQuestion();el("quizCard").scrollIntoView({behavior:"smooth",block:"center"})}else showResults()}
+function showResults(){
+ finalPoints=score;el("progressFill").style.width="100%";el("questionArea").classList.add("hidden");el("resultArea").classList.remove("hidden");
+ el("finalScore").textContent=score.toLocaleString("en-IN");el("finalMoney").textContent="₹"+score.toLocaleString("en-IN");
+ let message;
+ if(score===1000)message="A perfect score! You remembered every little detail. My heart is smiling so much right now. You deserve every bit of this little reward, my princess! 👑❤️";
+ else if(score>=700)message="Wow, my love! You remember so many beautiful details about us. Every correct answer tells me how carefully you keep our memories. I'm sending you the biggest hug! 🥰";
+ else if(score>=400)message="Not bad, sweetheart! We have plenty more memories to make, and I hope you remember every new one. Your smile is still worth more than all these points. 💗";
+ else message="Aww, my little forgetful girl! Don't worry. We have a lifetime to create and remember more beautiful moments. Your place in my heart is not decided by a quiz score. ❤️";
+ el("resultMessage").textContent=message;burstHearts();
+}
+function shareScore(){
+ const message='My score in "Mere Tere Pyaar Ki Kahaani" ❤️\nI earned '+finalPoints+' love points!\nMy little reward: ₹'+finalPoints+'\nNow it is your turn to smile, Hemant! 😘';
+ if(navigator.share)navigator.share({title:"My love quiz score ❤️",text:message}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(message).then(()=>alert("Your score message has been copied. Share it with Hemant! ❤️")).catch(()=>alert(message));
+ else alert(message);
+}
+function openFinalGift(){el("finalGift").scrollIntoView({behavior:"smooth"});setTimeout(openMagic,500)}
+function openMagic(){if(el("magicStage").classList.contains("open"))return;el("magicStage").classList.add("open");el("magicHint").textContent="A little piece of my heart, just for you ♡";setTimeout(()=>{el("magicContent").classList.add("show");el("magicContent").scrollIntoView({behavior:"smooth",block:"center"});burstHearts()},650)}
+function burstHearts(){const symbols=["♡","💗","💕","✨","♥"];for(let i=0;i<16;i++){const item=document.createElement("span");item.className="confetti-heart";item.textContent=symbols[Math.floor(Math.random()*symbols.length)];item.style.left=(10+Math.random()*80)+"vw";item.style.top=(45+Math.random()*35)+"vh";item.style.fontSize=(14+Math.random()*18)+"px";document.body.appendChild(item);setTimeout(()=>item.remove(),2600)}}
+function init(){
+ el("startBtn").addEventListener("click",()=>el("dedication").scrollIntoView({behavior:"smooth"}));
+ el("submitBtn").addEventListener("click",submitAnswer);
+ el("shareBtn").addEventListener("click",shareScore);
+ el("giftBtn").addEventListener("click",openFinalGift);
+ el("magicStage").addEventListener("click",openMagic);
+ el("magicStage").addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openMagic()}});
+ renderQuestion();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+</body>
+</html>
